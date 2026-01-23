@@ -2,110 +2,175 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Terminal } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import ThemeToggle from './ThemeToggle';
 
 const navItems = [
   { name: 'Home', path: '/' },
   { name: 'Projects', path: '/project' },
-  { name: 'Resume', path: '/resume' }, // Assuming resume is a page or PDF
+  { name: 'Resume', path: '/resume' },
   { name: 'Contact', path: '/contact' },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Handle scroll effect
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isOpen]);
 
   const toggleMenu = () => setIsOpen(!isOpen);
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md">
-      <div className="container mx-auto px-4 md:px-8">
-        <div className="flex h-16 items-center justify-between">
-          {/* Logo / Brand */}
-          <Link href="/" className="flex items-center space-x-2">
-            <span className="text-xl font-bold tracking-tight text-foreground transition-colors hover:text-primary">
-              The Collection
-            </span>
-          </Link>
+    <>
+      <nav
+        className={cn(
+          'fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-in-out',
+          scrolled || isOpen
+            ? 'h-16 border-b border-white/10 bg-background/80 backdrop-blur-xl shadow-lg'
+            : 'h-20 border-transparent bg-transparent',
+        )}
+      >
+        <div className="container mx-auto h-full px-4 md:px-8">
+          <div className="flex h-full items-center justify-between">
+            {/* Logo */}
+            <Link href="/" className="group flex items-center gap-2">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground">
+                <Terminal size={20} />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-lg font-bold tracking-tight text-foreground">
+                  The Collection
+                </span>
+                <span className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider group-hover:text-primary transition-colors">
+                  Of Works
+                </span>
+              </div>
+            </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex md:items-center md:space-x-8">
-            {navItems.map((item) => {
-              const isActive = pathname === item.path;
-              return (
-                <Link
-                  key={item.path}
-                  href={item.path}
-                  className={cn(
-                    'relative text-sm font-medium transition-colors hover:text-primary',
-                    isActive ? 'text-primary' : 'text-foreground/80',
-                  )}
-                >
-                  {item.name}
-                  {isActive && (
-                    <motion.div
-                      layoutId="navbar-indicator"
-                      className="absolute -bottom-[21px] left-0 h-[2px] w-full bg-primary"
-                      transition={{
-                        type: 'spring',
-                        stiffness: 380,
-                        damping: 30,
-                      }}
-                    />
-                  )}
-                </Link>
-              );
-            })}
-            <ThemeToggle />
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex md:items-center md:gap-8">
+              <div className="flex items-center gap-1 rounded-full border border-white/5 bg-white/5 px-2 py-1.5 backdrop-blur-md">
+                {navItems.map((item) => {
+                  const isActive = pathname === item.path;
+                  return (
+                    <Link
+                      key={item.path}
+                      href={item.path}
+                      className={cn(
+                        'relative px-4 py-2 text-sm font-medium transition-colors hover:text-primary',
+                        isActive ? 'text-primary' : 'text-muted-foreground',
+                      )}
+                    >
+                      {item.name}
+                      {isActive && (
+                        <motion.div
+                          layoutId="navbar-indicator"
+                          className="absolute inset-0 -z-10 rounded-full bg-white/10 dark:bg-white/5"
+                          transition={{
+                            type: 'spring',
+                            stiffness: 300,
+                            damping: 30,
+                          }}
+                        />
+                      )}
+                    </Link>
+                  );
+                })}
+              </div>
+
+              <div className="pl-4 border-l border-white/10">
+                <ThemeToggle />
+              </div>
+            </div>
+
+            {/* Mobile Menu Button */}
+            <button
+              onClick={toggleMenu}
+              className="z-50 inline-flex items-center justify-center rounded-full bg-white/5 p-3 text-foreground transition-transform hover:bg-white/10 active:scale-95 md:hidden"
+              aria-label="Toggle menu"
+            >
+              {isOpen ? (
+                <X className="h-6 w-6" />
+              ) : (
+                <Menu className="h-6 w-6" />
+              )}
+            </button>
           </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={toggleMenu}
-            className="inline-flex items-center justify-center rounded-md p-2 text-foreground hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary md:hidden"
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
         </div>
-      </div>
+      </nav>
 
-      {/* Mobile Navigation Menu */}
+      {/* Full Screen Mobile Menu */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="border-b border-border bg-background md:hidden"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-40 flex flex-col bg-background/95 backdrop-blur-2xl md:hidden"
           >
-            <div className="space-y-1 px-4 pb-4 pt-2">
-              {navItems.map((item) => {
+            <div className="flex flex-1 flex-col items-center justify-center gap-8 p-8">
+              {navItems.map((item, index) => {
                 const isActive = pathname === item.path;
                 return (
-                  <Link
+                  <motion.div
                     key={item.path}
-                    href={item.path}
-                    onClick={() => setIsOpen(false)}
-                    className={cn(
-                      'block rounded-md px-3 py-2 text-base font-medium transition-colors',
-                      isActive
-                        ? 'bg-primary/10 text-primary'
-                        : 'text-foreground/80 hover:bg-accent hover:text-accent-foreground',
-                    )}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.1 * index }}
+                    className="w-full max-w-sm"
                   >
-                    {item.name}
-                  </Link>
+                    <Link
+                      href={item.path}
+                      onClick={() => setIsOpen(false)}
+                      className={cn(
+                        'flex w-full items-center justify-center rounded-2xl border-2 py-4 text-2xl font-bold transition-all',
+                        isActive
+                          ? 'border-primary bg-primary/10 text-primary'
+                          : 'border-transparent text-muted-foreground hover:bg-white/5 hover:text-foreground',
+                      )}
+                    >
+                      {item.name}
+                    </Link>
+                  </motion.div>
                 );
               })}
+
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.3 }}
+                className="mt-8"
+              >
+                <ThemeToggle />
+              </motion.div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </>
   );
 }
