@@ -3,6 +3,8 @@
 import Image from 'next/image';
 import { skillsData } from '@/utils/data';
 import { motion } from 'framer-motion';
+import HeroBackground from '@/components/ui/HeroBackground';
+import { Briefcase, GraduationCap, Code2, Cpu } from 'lucide-react';
 
 export default function Resume() {
   const containerVariants = {
@@ -21,201 +23,233 @@ export default function Resume() {
   };
 
   return (
-    <div className="container mx-auto max-w-4xl px-4 py-12 md:px-8">
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        variants={containerVariants}
-        className="space-y-12"
-      >
-        {/* Work Experience Section */}
-        <motion.section
-          variants={itemVariants}
-          className="rounded-xl border border-border bg-card p-6 shadow-sm md:p-8"
+    <div className="relative min-h-screen w-full">
+      <HeroBackground />
+
+      <div className="container mx-auto max-w-5xl px-4 py-16 md:px-8">
+        <div className="mb-12 text-center">
+          <h1 className="text-4xl font-extrabold tracking-tight text-foreground md:text-5xl">
+            Professional{' '}
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-amber-600">
+              Resume
+            </span>
+          </h1>
+          <p className="mt-4 text-lg text-muted-foreground">
+            My journey, experience, and technical expertise.
+          </p>
+        </div>
+
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={containerVariants}
+          className="space-y-12"
         >
-          <h2 className="mb-8 text-center text-2xl font-bold tracking-widest text-primary md:text-3xl">
-            W O R K &nbsp; E X P E R I E N C E
-          </h2>
-
-          <div className="space-y-10">
-            {/* WMA Project - Highlighted */}
-            <div className="space-y-4 rounded-lg bg-accent/30 p-6 border border-accent">
-              <div className="flex flex-col justify-between sm:flex-row sm:items-center">
-                <h3 className="text-xl font-bold text-foreground">
-                  Full Stack Developer
-                </h3>
-                <span className="font-medium text-primary">
-                  Key Achievement
-                </span>
+          {/* Work Experience Section */}
+          <motion.section
+            variants={itemVariants}
+            className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur-md dark:bg-black/20"
+          >
+            <div className="flex items-center gap-4 mb-8">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/20 text-primary">
+                <Briefcase size={24} />
               </div>
-              <p className="font-medium text-muted-foreground">
-                Industrial IoT Management System (Wastewater Management
-                Application)
-              </p>
-
-              <ul className="list-inside list-disc space-y-2 text-muted-foreground">
-                <li>
-                  <strong className="text-foreground">Scale:</strong>{' '}
-                  Architected and developed a massive system with{' '}
-                  <strong>150,000+ lines of code</strong> serving 5+ production
-                  facilities.
-                </li>
-                <li>
-                  <strong className="text-foreground">Backend:</strong> Designed{' '}
-                  <strong>10+ microservices</strong> using{' '}
-                  <strong>Python FastAPI</strong> and <strong>Go</strong>{' '}
-                  (Inventory, PM Task services).
-                </li>
-                <li>
-                  <strong className="text-foreground">Frontend:</strong> Built
-                  comprehensive <strong>React/TypeScript</strong> SPA with
-                  real-time Dashboard using <strong>MQTT</strong> and{' '}
-                  <strong>Server-Sent Events (SSE)</strong> for sub-second
-                  updates.
-                </li>
-                <li>
-                  <strong className="text-foreground">Infrastructure:</strong>{' '}
-                  Manged <strong>Docker</strong> containerization,{' '}
-                  <strong>MongoDB</strong> clustering, and{' '}
-                  <strong>Redis</strong> caching for high availability (99.9%
-                  uptime).
-                </li>
-              </ul>
-
-              <div className="flex flex-wrap gap-2 pt-2">
-                {[
-                  'React',
-                  'TypeScript',
-                  'Python',
-                  'Go',
-                  'Docker',
-                  'MQTT',
-                  'MongoDB',
-                ].map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-md bg-background px-2 py-1 text-xs font-semibold text-primary shadow-sm border border-border"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
+              <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+                Work Experience
+              </h2>
             </div>
 
-            <div className="border-t border-border" />
+            <div className="space-y-12 relative">
+              {/* Vertical Line */}
+              <div className="absolute left-[11px] top-4 h-[calc(100%-24px)] w-[2px] bg-border md:left-[11px]"></div>
 
-            <div className="space-y-2">
-              <h3 className="text-xl font-semibold text-foreground">
-                Delivery Officer
-              </h3>
-              <div className="flex flex-col justify-between text-sm text-muted-foreground sm:flex-row">
-                <span className="font-medium">
-                  DEEJING AGRICULTURE 999 CO., LTD.
-                </span>
-                <span>2022 - 2023</span>
-              </div>
-              <ul className="list-inside list-disc space-y-1 text-muted-foreground">
-                <li>
-                  Managed delivery of 10 tonnes/day of agricultural supplies to
-                  100+ farms.
-                </li>
-                <li>Replanned journey to reduce delivery time by 15%.</li>
-              </ul>
-            </div>
+              {/* WMA Project - Highlighted */}
+              <div className="relative pl-10">
+                <div className="absolute left-0 top-1.5 h-6 w-6 rounded-full border-4 border-background bg-primary shadow-sm ring-2 ring-primary/30"></div>
 
-            <div className="space-y-2">
-              <h3 className="text-xl font-semibold text-foreground">
-                Assistant Military Officer
-              </h3>
-              <div className="flex flex-col justify-between text-sm text-muted-foreground sm:flex-row">
-                <span className="font-medium">29TH MILITARY DISTRICT</span>
-                <span>2019 - 2020</span>
-              </div>
-              <ul className="list-inside list-disc space-y-1 text-muted-foreground">
-                <li>Planned guard shift allocation for 300 soldiers.</li>
-                <li>
-                  Maintained records of staffing for military force readiness.
-                </li>
-              </ul>
-            </div>
-          </div>
-        </motion.section>
-
-        {/* Skills Section */}
-        <motion.section
-          variants={itemVariants}
-          className="rounded-xl border border-border bg-card p-6 shadow-sm md:p-8"
-        >
-          <h2 className="mb-8 text-center text-2xl font-bold tracking-widest text-primary md:text-3xl">
-            S K I L L S
-          </h2>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-            {skillsData.map((skill) => {
-              const Icon = skill.icon;
-              return (
-                <div
-                  key={skill.id}
-                  className="group flex flex-col items-center justify-center gap-3 rounded-lg border border-border bg-background p-4 transition-colors hover:border-primary/50 hover:bg-accent"
-                >
-                  <div
-                    className="relative flex h-10 w-10 items-center justify-center rounded-full bg-white p-2 text-2xl ring-1 ring-border shadow-sm dark:bg-zinc-800"
-                    style={{ color: skill.color }}
-                  >
-                    <Icon />
+                <div className="rounded-xl border border-primary/20 bg-primary/5 p-6 transition-colors hover:bg-primary/10">
+                  <div className="mb-2 flex flex-col justify-between sm:flex-row sm:items-center">
+                    <h3 className="text-xl font-bold text-foreground">
+                      Full Stack Developer
+                    </h3>
+                    <span className="inline-flex rounded-full bg-primary/20 px-3 py-1 text-xs font-semibold text-primary">
+                      Key Achievement
+                    </span>
                   </div>
-                  <span className="text-sm font-medium text-foreground group-hover:text-primary">
-                    {skill.name}
-                  </span>
+                  <p className="mb-4 text-sm font-medium text-muted-foreground uppercase tracking-wider">
+                    Industrial IoT System (WMA Project)
+                  </p>
+
+                  <ul className="list-disc space-y-3 pl-5 text-muted-foreground">
+                    <li>
+                      <span className="text-foreground font-medium">
+                        System Architecture:
+                      </span>{' '}
+                      Architected a 150K+ LOC microservices platform (Python/Go)
+                      managing 100+ IoT devices.
+                    </li>
+                    <li>
+                      <span className="text-foreground font-medium">
+                        Real-time Performance:
+                      </span>{' '}
+                      Implemented MQTT & SSE handling 10,000+ daily messages
+                      with sub-second latency.
+                    </li>
+                    <li>
+                      <span className="text-foreground font-medium">
+                        Frontend Engineering:
+                      </span>{' '}
+                      Built a complex React/TypeScript Dashboard with real-time
+                      data visualization.
+                    </li>
+                    <li>
+                      <span className="text-foreground font-medium">
+                        DevOps:
+                      </span>{' '}
+                      Orchestrated 5+ production deployments using Docker,
+                      MongoDB clusters, and Redis.
+                    </li>
+                  </ul>
+
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {[
+                      'React',
+                      'TypeScript',
+                      'Python',
+                      'Go',
+                      'Docker',
+                      'MQTT',
+                      'MongoDB',
+                    ].map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md bg-background/50 px-2 py-1 text-xs font-medium text-primary border border-primary/20"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              );
-            })}
-          </div>
-        </motion.section>
+              </div>
 
-        {/* Education Section */}
-        <motion.section
-          variants={itemVariants}
-          className="rounded-xl border border-border bg-card p-6 shadow-sm md:p-8"
-        >
-          <h2 className="mb-8 text-center text-2xl font-bold tracking-widest text-primary md:text-3xl">
-            E D U C A T I O N
-          </h2>
+              {/* Other Roles */}
+              <div className="relative pl-10">
+                <div className="absolute left-[2px] top-1.5 h-5 w-5 rounded-full border-4 border-background bg-muted-foreground/30"></div>
+                <h3 className="text-lg font-semibold text-foreground">
+                  Delivery Officer
+                </h3>
+                <div className="mb-2 text-sm text-muted-foreground">
+                  DEEJING AGRICULTURE 999 CO., LTD. • 2022 - 2023
+                </div>
+                <p className="text-muted-foreground">
+                  Managed logistics for 100+ farms, optimizing routes to reduce
+                  delivery time by 15%.
+                </p>
+              </div>
 
-          <div className="space-y-8">
-            <div className="space-y-1">
-              <h3 className="text-lg font-semibold text-foreground">
-                Full-Stack Software Development
-              </h3>
-              <p className="font-medium text-primary">TechUp Coding Bootcamp</p>
-              <p className="text-sm text-muted-foreground">
-                November 2023 - March 2024
-              </p>
+              <div className="relative pl-10">
+                <div className="absolute left-[2px] top-1.5 h-5 w-5 rounded-full border-4 border-background bg-muted-foreground/30"></div>
+                <h3 className="text-lg font-semibold text-foreground">
+                  Assistant Military Officer
+                </h3>
+                <div className="mb-2 text-sm text-muted-foreground">
+                  29TH MILITARY DISTRICT • 2019 - 2020
+                </div>
+                <p className="text-muted-foreground">
+                  Planned shift allocations for 300+ personnel and maintained
+                  readiness records.
+                </p>
+              </div>
+            </div>
+          </motion.section>
+
+          {/* Skills Section */}
+          <motion.section
+            variants={itemVariants}
+            className="rounded-3xl border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur-md dark:bg-black/20"
+          >
+            <div className="flex items-center gap-4 mb-8">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/20 text-blue-500">
+                <Code2 size={24} />
+              </div>
+              <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+                Technical Skills
+              </h2>
             </div>
 
-            <div className="space-y-1">
-              <h3 className="text-lg font-semibold text-foreground">
-                Political Science
-              </h3>
-              <p className="font-medium text-primary">
-                Ramkhamhaeng University
-              </p>
-              <p className="text-sm text-muted-foreground">2020 - 2024</p>
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+              {skillsData.map((skill) => {
+                const Icon = skill.icon;
+                return (
+                  <div
+                    key={skill.id}
+                    className="group flex flex-col items-center justify-center gap-4 rounded-2xl border border-white/5 bg-background/40 p-6 transition-all hover:scale-105 hover:bg-background/60 hover:shadow-lg hover:border-primary/20"
+                  >
+                    <div
+                      className="flex h-12 w-12 items-center justify-center rounded-full bg-background shadow-md ring-1 ring-border transition-transform group-hover:scale-110"
+                      style={{ color: skill.color }}
+                    >
+                      <Icon className="text-2xl" />
+                    </div>
+                    <span className="text-sm font-semibold text-foreground/80 group-hover:text-primary">
+                      {skill.name}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.section>
+
+          {/* Education Section */}
+          <motion.section
+            variants={itemVariants}
+            className="rounded-3xl border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur-md dark:bg-black/20"
+          >
+            <div className="flex items-center gap-4 mb-8">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/20 text-amber-500">
+                <GraduationCap size={24} />
+              </div>
+              <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+                Education
+              </h2>
             </div>
 
-            <div className="space-y-1">
-              <h3 className="text-lg font-semibold text-foreground">
-                Computer Engineering
-              </h3>
-              <p className="font-medium text-primary">
-                King Mongkut&apos;s Institute of Technology Ladkrabang
-              </p>
-              <p className="text-sm text-muted-foreground">
-                2014 - 2019 (not graduated)
-              </p>
+            <div className="grid gap-6 md:grid-cols-2">
+              <div className="rounded-2xl border border-white/5 bg-background/40 p-6 transition-colors hover:bg-background/60">
+                <h3 className="text-lg font-semibold text-foreground">
+                  Full-Stack Software Development
+                </h3>
+                <p className="text-primary font-medium mb-1">
+                  TechUp Coding Bootcamp
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  Nov 2023 - Mar 2024
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-white/5 bg-background/40 p-6 transition-colors hover:bg-background/60">
+                <h3 className="text-lg font-semibold text-foreground">
+                  Political Science
+                </h3>
+                <p className="text-primary font-medium mb-1">
+                  Ramkhamhaeng University
+                </p>
+                <p className="text-sm text-muted-foreground">2020 - 2024</p>
+              </div>
+
+              <div className="rounded-2xl border border-white/5 bg-background/40 p-6 transition-colors hover:bg-background/60">
+                <h3 className="text-lg font-semibold text-foreground">
+                  Computer Engineering
+                </h3>
+                <p className="text-primary font-medium mb-1">KMITL</p>
+                <p className="text-sm text-muted-foreground">
+                  2014 - 2019 (Undergraduate)
+                </p>
+              </div>
             </div>
-          </div>
-        </motion.section>
-      </motion.div>
+          </motion.section>
+        </motion.div>
+      </div>
     </div>
   );
 }
