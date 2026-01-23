@@ -1,10 +1,9 @@
 'use client';
 
-import Image from 'next/image';
 import { skillsData } from '@/utils/data';
 import { motion } from 'framer-motion';
 import HeroBackground from '@/components/ui/HeroBackground';
-import { Briefcase, GraduationCap, Code2, Cpu } from 'lucide-react';
+import { Briefcase, GraduationCap, Code2 } from 'lucide-react';
 
 export default function Resume() {
   const containerVariants = {
@@ -23,7 +22,7 @@ export default function Resume() {
   };
 
   return (
-    <div className="relative min-h-screen w-full">
+    <div className="relative flex-1 w-full">
       <HeroBackground />
 
       <div className="container mx-auto max-w-5xl px-4 py-16 md:px-8">

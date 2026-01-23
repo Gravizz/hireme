@@ -1,157 +1,123 @@
-'use client';
-
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import {
-  Mail,
-  Phone,
-  Facebook,
-  Linkedin,
-  Instagram,
-  Github,
-  Send,
-} from 'lucide-react';
 import HeroBackground from '@/components/ui/HeroBackground';
+import { Mail, Phone, Github, Linkedin, Send } from 'lucide-react';
 
-export default function Contact() {
+export default function ContactPage() {
   return (
-    <div className="relative min-h-[calc(100vh-4rem)] w-full flex items-center justify-center">
+    <div className="relative flex h-screen flex-col overflow-hidden bg-background font-sans selection:bg-primary/30">
       <HeroBackground />
 
-      <div className="container mx-auto px-4 py-12 md:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="mx-auto max-w-4xl"
-        >
-          <div className="mb-12 text-center">
-            <h1 className="text-4xl font-extrabold tracking-tight text-foreground md:text-5xl">
-              Get in{' '}
-              <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-amber-600">
-                Touch
+      <main className="flex flex-1 flex-col items-center justify-center">
+        <section className="container mx-auto px-4 py-24">
+          <div className="mb-16 text-center space-y-4">
+            <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
+              Let&apos;s{' '}
+              <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-amber-600 animate-gradient-x">
+                Collaborate
               </span>
             </h1>
-            <p className="mt-4 text-lg text-muted-foreground">
-              Have a project in mind or want to discuss the latest in Industrial
-              IoT?
+            <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
+              Whether you have a project in mind or just want to say hi, my
+              inbox is always open.
             </p>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-2">
-            {/* Contact Details */}
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur-md dark:bg-black/20">
-              <div className="mb-6 flex items-center gap-4">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/20 text-primary">
-                  <Send size={20} />
-                </div>
-                <h2 className="text-2xl font-bold text-foreground">
-                  Contact Info
-                </h2>
-              </div>
-
-              <div className="space-y-6">
-                <div className="group flex items-start gap-4 rounded-xl border border-transparent p-4 transition-all hover:bg-white/5 hover:border-white/10">
-                  <div className="rounded-full bg-background p-3 text-primary shadow-sm group-hover:scale-110 transition-transform">
-                    <Phone size={20} />
+          <div className="mx-auto max-w-5xl rounded-3xl border border-border/50 bg-card/30 p-8 shadow-sm backdrop-blur-sm md:p-12">
+            <div className="grid gap-12 lg:grid-cols-2">
+              {/* Contact Info */}
+              <div className="space-y-8">
+                <div className="flex items-center gap-4">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <Send size={24} />
                   </div>
                   <div>
-                    <h3 className="font-medium text-foreground">Call</h3>
-                    <p className="text-muted-foreground">+66 95-616-3515</p>
+                    <h3 className="text-xl font-bold">Contact Me</h3>
+                    <p className="text-sm text-muted-foreground">
+                      Available for freelance & full-time roles.
+                    </p>
                   </div>
                 </div>
 
-                <div className="group flex items-start gap-4 rounded-xl border border-transparent p-4 transition-all hover:bg-white/5 hover:border-white/10">
-                  <div className="rounded-full bg-background p-3 text-primary shadow-sm group-hover:scale-110 transition-transform">
-                    <Mail size={20} />
+                <div className="space-y-4">
+                  <a
+                    href="tel:+66956163515"
+                    className="group flex items-center gap-4 rounded-2xl border border-transparent bg-secondary/50 p-4 transition-all hover:bg-secondary hover:border-primary/10 hover:shadow-md"
+                  >
+                    <div className="rounded-full bg-background p-3 text-primary shadow-sm transition-transform group-hover:scale-110">
+                      <Phone size={20} />
+                    </div>
+                    <div>
+                      <span className="block text-sm font-medium text-muted-foreground">
+                        Phone
+                      </span>
+                      <span className="block text-lg font-semibold text-foreground">
+                        +66 95-616-3515
+                      </span>
+                    </div>
+                  </a>
+
+                  <a
+                    href="mailto:peeke0rr@gmail.com"
+                    className="group flex items-center gap-4 rounded-2xl border border-transparent bg-secondary/50 p-4 transition-all hover:bg-secondary hover:border-primary/10 hover:shadow-md"
+                  >
+                    <div className="rounded-full bg-background p-3 text-primary shadow-sm transition-transform group-hover:scale-110">
+                      <Mail size={20} />
+                    </div>
+                    <div>
+                      <span className="block text-sm font-medium text-muted-foreground">
+                        Email
+                      </span>
+                      <span className="block text-lg font-semibold text-foreground">
+                        peeke0rr@gmail.com
+                      </span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+              {/* Social Connect */}
+              <div className="space-y-8">
+                <div className="flex items-center gap-4">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-blue-500">
+                    <Linkedin size={24} />
                   </div>
                   <div>
-                    <h3 className="font-medium text-foreground">Email</h3>
-                    <a
-                      href="mailto:peeke0rr@gmail.com"
-                      className="text-muted-foreground hover:text-primary transition-colors"
-                    >
-                      peeke0rr@gmail.com
-                    </a>
+                    <h3 className="text-xl font-bold">Socials</h3>
+                    <p className="text-sm text-muted-foreground">
+                      Follow my journey and latest work.
+                    </p>
                   </div>
                 </div>
-              </div>
-            </div>
 
-            {/* Social Media Links */}
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur-md dark:bg-black/20">
-              <div className="mb-6 flex items-center gap-4">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-500/20 text-blue-500">
-                  <Github size={20} />
+                <div className="grid grid-cols-2 gap-4">
+                  <Link
+                    href="https://github.com"
+                    target="_blank"
+                    className="group flex flex-col items-center justify-center gap-3 rounded-2xl border border-border/50 bg-card p-8 transition-all hover:border-primary/50 hover:shadow-lg hover:-translate-y-1"
+                  >
+                    <Github
+                      size={32}
+                      className="text-foreground transition-colors group-hover:text-primary"
+                    />
+                    <span className="font-semibold">GitHub</span>
+                  </Link>
+                  <Link
+                    href="https://linkedin.com"
+                    target="_blank"
+                    className="group flex flex-col items-center justify-center gap-3 rounded-2xl border border-border/50 bg-card p-8 transition-all hover:border-blue-500/50 hover:shadow-lg hover:-translate-y-1"
+                  >
+                    <Linkedin
+                      size={32}
+                      className="text-foreground transition-colors group-hover:text-blue-500"
+                    />
+                    <span className="font-semibold">LinkedIn</span>
+                  </Link>
                 </div>
-                <h2 className="text-2xl font-bold text-foreground">Socials</h2>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <Link
-                  href="https://facebook.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col items-center justify-center gap-2 rounded-xl border border-white/5 p-4 transition-all hover:bg-blue-600/10 hover:border-blue-600/20"
-                >
-                  <Facebook
-                    size={28}
-                    className="text-muted-foreground transition-colors group-hover:text-blue-600"
-                  />
-                  <span className="text-sm font-medium text-muted-foreground group-hover:text-blue-600">
-                    Facebook
-                  </span>
-                </Link>
-
-                <Link
-                  href="https://linkedin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col items-center justify-center gap-2 rounded-xl border border-white/5 p-4 transition-all hover:bg-blue-700/10 hover:border-blue-700/20"
-                >
-                  <Linkedin
-                    size={28}
-                    className="text-muted-foreground transition-colors group-hover:text-blue-700"
-                  />
-                  <span className="text-sm font-medium text-muted-foreground group-hover:text-blue-700">
-                    LinkedIn
-                  </span>
-                </Link>
-
-                <Link
-                  href="https://instagram.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col items-center justify-center gap-2 rounded-xl border border-white/5 p-4 transition-all hover:bg-pink-600/10 hover:border-pink-600/20"
-                >
-                  <Instagram
-                    size={28}
-                    className="text-muted-foreground transition-colors group-hover:text-pink-600"
-                  />
-                  <span className="text-sm font-medium text-muted-foreground group-hover:text-pink-600">
-                    Instagram
-                  </span>
-                </Link>
-
-                <Link
-                  href="https://github.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col items-center justify-center gap-2 rounded-xl border border-white/5 p-4 transition-all hover:bg-gray-500/10 hover:border-gray-500/20"
-                >
-                  <Github
-                    size={28}
-                    className="text-muted-foreground transition-colors group-hover:text-foreground"
-                  />
-                  <span className="text-sm font-medium text-muted-foreground group-hover:text-foreground">
-                    GitHub
-                  </span>
-                </Link>
               </div>
             </div>
           </div>
-        </motion.div>
-      </div>
+        </section>
+      </main>
     </div>
   );
 }
