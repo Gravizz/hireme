@@ -20,25 +20,24 @@
   --border: #e2e8f0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.dark {
+  /* Dark Mode Overrides */
+  --background: #0a0a0a;
+  --foreground: #ededed;
 
-    --primary: #d4af37; /* Bright Gold */
-    --primary-foreground: #000000;
+  --primary: #d4af37; /* Bright Gold */
+  --primary-foreground: #000000;
 
-    --secondary: #a0aec0;
-    --secondary-foreground: #1a1a1a;
+  --secondary: #a0aec0;
+  --secondary-foreground: #1a1a1a;
 
-    --accent: #262626;
-    --accent-foreground: #ededed;
+  --accent: #262626;
+  --accent-foreground: #ededed;
 
-    --card: #171717;
-    --card-foreground: #ededed;
+  --card: #171717;
+  --card-foreground: #ededed;
 
-    --border: #333333;
-  }
+  --border: #333333;
 }
 
 @theme inline {

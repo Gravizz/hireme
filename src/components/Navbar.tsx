@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import ThemeToggle from './ThemeToggle';
 
 const navItems = [
   { name: 'Home', path: '/' },
@@ -59,6 +60,7 @@ export default function Navbar() {
                 </Link>
               );
             })}
+            <ThemeToggle />
           </div>
 
           {/* Mobile Menu Button */}

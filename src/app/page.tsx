@@ -8,7 +8,7 @@ import { ArrowRight, Download } from 'lucide-react';
 
 export default function Home() {
   return (
-    <div className="relative flex h-full flex-col overflow-hidden bg-background font-sans selection:bg-primary/30">
+    <div className="relative flex h-full flex-col overflow-hidden font-sans selection:bg-primary/30">
       <HeroBackground />
 
       <main className="flex flex-1 flex-col">
