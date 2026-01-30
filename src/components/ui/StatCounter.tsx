@@ -5,7 +5,6 @@ import {
   useInView,
   useIsomorphicLayoutEffect,
   useMotionValue,
-  motion,
 } from 'framer-motion';
 import { useRef } from 'react';
 

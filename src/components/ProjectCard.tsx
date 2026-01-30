@@ -19,7 +19,6 @@ export default function ProjectCard({
   name,
   imageUrl,
   type,
-  feature,
   tools,
   description,
   link,
@@ -34,12 +33,12 @@ export default function ProjectCard({
     >
       <div className="relative aspect-video w-full overflow-hidden bg-muted">
         {imageUrl ? (
-          // Note: In a real app, use next/image. For now using img tag if external generic placeholder or properly configure domains
-          // Using standard img tag for simplicity with placeholders, but wrapped for styling
-          <img
+          <Image
             src={imageUrl}
             alt={name}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-gray-200 text-gray-400">
@@ -82,7 +81,7 @@ export default function ProjectCard({
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary/80"
           >
-            Viwe Project <ExternalLink size={14} />
+            View Project <ExternalLink size={14} />
           </Link>
         </div>
       </div>
