@@ -4,10 +4,9 @@ import { useState } from 'react';
 import ProjectCard from '@/components/ProjectCard';
 import { ProjectsData } from '@/utils/data';
 import { motion, AnimatePresence } from 'framer-motion';
-import HeroBackground from '@/components/ui/HeroBackground';
 import { Search, RotateCcw } from 'lucide-react';
 
-export default function ProjectPage() {
+export default function ProjectsSection() {
   const [searchTerm, setSearchTerm] = useState('');
 
   // Filter logic
@@ -27,18 +26,16 @@ export default function ProjectPage() {
   };
 
   return (
-    <div className="relative flex min-h-dvh w-full flex-col pt-24">
-      <HeroBackground />
-
-      <div className="container mx-auto px-4 py-12 md:px-8">
+    <section id="projects" className="relative w-full py-24 scroll-mt-20">
+      <div className="container mx-auto px-4 md:px-8">
         <div className="mb-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="relative z-10">
-            <h1 className="text-4xl font-extrabold tracking-tight text-foreground md:text-5xl">
+            <h2 className="text-4xl font-extrabold tracking-tight text-foreground md:text-5xl">
               <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-amber-600">
                 Featured
               </span>{' '}
               Projects
-            </h1>
+            </h2>
             <p className="mt-4 max-w-lg text-lg text-muted-foreground">
               A collection of my work, experiments, and industrial solutions.
             </p>
@@ -76,7 +73,8 @@ export default function ProjectPage() {
                   key={`${project.name}-${index}`}
                   layout
                   initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.2 }}
                   className="h-full"
@@ -104,6 +102,6 @@ export default function ProjectPage() {
           </AnimatePresence>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

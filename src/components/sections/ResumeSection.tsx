@@ -2,38 +2,20 @@
 
 import { skillsData } from '@/utils/data';
 import { motion } from 'framer-motion';
-import HeroBackground from '@/components/ui/HeroBackground';
 import { Briefcase, GraduationCap, Code2 } from 'lucide-react';
 import { calculateDuration } from '@/utils/dateUtils';
 
-export default function Resume() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 },
-  };
-
+export default function ResumeSection() {
   return (
-    <div className="relative flex min-h-dvh w-full flex-col pt-24">
-      <HeroBackground />
-
-      <div className="container mx-auto max-w-5xl px-4 py-16 md:px-8">
+    <section id="resume" className="relative w-full py-24 scroll-mt-20">
+      <div className="container mx-auto max-w-5xl px-4 md:px-8">
         <div className="mb-12 text-center">
-          <h1 className="text-4xl font-extrabold tracking-tight text-foreground md:text-5xl">
+          <h2 className="text-4xl font-extrabold tracking-tight text-foreground md:text-5xl">
             Professional{' '}
             <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-amber-600">
               Resume
             </span>
-          </h1>
+          </h2>
           <p className="mt-4 text-lg text-muted-foreground">
             My journey, experience, and technical expertise.
           </p>
@@ -41,22 +23,32 @@ export default function Resume() {
 
         <motion.div
           initial="hidden"
-          animate="visible"
-          variants={containerVariants}
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={{
+            hidden: { opacity: 0 },
+            visible: {
+              opacity: 1,
+              transition: { staggerChildren: 0.1 }
+            }
+          }}
           className="space-y-12"
         >
           {/* Work Experience Section */}
-          <motion.section
-            variants={itemVariants}
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 20 },
+              visible: { opacity: 1, y: 0 }
+            }}
             className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur-md dark:bg-black/20"
           >
             <div className="flex items-center gap-4 mb-8">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/20 text-primary">
                 <Briefcase size={24} />
               </div>
-              <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+              <h3 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
                 Work Experience
-              </h2>
+              </h3>
             </div>
 
             <div className="space-y-12 relative">
@@ -70,9 +62,9 @@ export default function Resume() {
                 <div className="rounded-xl border border-primary/20 bg-primary/5 p-6 transition-colors hover:bg-primary/10">
                   <div className="mb-6 flex flex-col justify-between sm:flex-row sm:items-start">
                     <div>
-                      <h3 className="text-2xl font-bold text-foreground">
+                      <h4 className="text-2xl font-bold text-foreground">
                         Quality Brain
-                      </h3>
+                      </h4>
                       <p className="text-sm font-medium text-muted-foreground mt-1">
                         Full-time • {calculateDuration('2024-09')}
                       </p>
@@ -85,9 +77,9 @@ export default function Resume() {
                   {/* Full Stack Developer Role */}
                   <div className="mb-8 relative pl-6 border-l-2 border-primary/30 ml-2">
                     <div className="absolute -left-[7px] top-2 h-3 w-3 rounded-full bg-primary ring-4 ring-primary/10"></div>
-                    <h4 className="text-lg font-bold text-foreground">
+                    <h5 className="text-lg font-bold text-foreground">
                       Full Stack Developer
-                    </h4>
+                    </h5>
                     <div className="flex flex-wrap gap-x-4 text-sm text-muted-foreground mb-3">
                       <span>Dec 2024 - Present • {calculateDuration('2024-12')}</span>
                       <span>•</span>
@@ -148,9 +140,9 @@ export default function Resume() {
                   {/* Frontend Developer Role */}
                   <div className="relative pl-6 border-l-2 border-primary/30 ml-2">
                     <div className="absolute -left-[7px] top-2 h-3 w-3 rounded-full bg-muted-foreground ring-4 ring-muted/10"></div>
-                    <h4 className="text-lg font-bold text-foreground">
+                    <h5 className="text-lg font-bold text-foreground">
                       Frontend Developer
-                    </h4>
+                    </h5>
                     <div className="flex flex-wrap gap-x-4 text-sm text-muted-foreground mb-3">
                       <span>Sep 2024 - Dec 2024 • {calculateDuration('2024-09', '2024-12')}</span>
                       <span>•</span>
@@ -212,9 +204,9 @@ export default function Resume() {
               {/* Other Roles */}
               <div className="relative pl-10">
                 <div className="absolute left-[2px] top-1.5 h-5 w-5 rounded-full border-4 border-background bg-muted-foreground/30"></div>
-                <h3 className="text-lg font-semibold text-foreground">
+                <h4 className="text-lg font-semibold text-foreground">
                   Delivery Officer
-                </h3>
+                </h4>
                 <div className="mb-2 text-sm text-muted-foreground">
                   DEEJING AGRICULTURE 999 CO., LTD. • 2022 - 2023
                 </div>
@@ -226,9 +218,9 @@ export default function Resume() {
 
               <div className="relative pl-10">
                 <div className="absolute left-[2px] top-1.5 h-5 w-5 rounded-full border-4 border-background bg-muted-foreground/30"></div>
-                <h3 className="text-lg font-semibold text-foreground">
+                <h4 className="text-lg font-semibold text-foreground">
                   Assistant Military Officer
-                </h3>
+                </h4>
                 <div className="mb-2 text-sm text-muted-foreground">
                   29TH MILITARY DISTRICT • 2019 - 2020
                 </div>
@@ -238,20 +230,23 @@ export default function Resume() {
                 </p>
               </div>
             </div>
-          </motion.section>
+          </motion.div>
 
           {/* Skills Section */}
-          <motion.section
-            variants={itemVariants}
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 20 },
+              visible: { opacity: 1, y: 0 }
+            }}
             className="rounded-3xl border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur-md dark:bg-black/20"
           >
             <div className="flex items-center gap-4 mb-8">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/20 text-blue-500">
                 <Code2 size={24} />
               </div>
-              <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+              <h3 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
                 Technical Skills
-              </h2>
+              </h3>
             </div>
 
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
@@ -275,27 +270,30 @@ export default function Resume() {
                 );
               })}
             </div>
-          </motion.section>
+          </motion.div>
 
           {/* Education Section */}
-          <motion.section
-            variants={itemVariants}
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 20 },
+              visible: { opacity: 1, y: 0 }
+            }}
             className="rounded-3xl border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur-md dark:bg-black/20"
           >
             <div className="flex items-center gap-4 mb-8">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/20 text-amber-500">
                 <GraduationCap size={24} />
               </div>
-              <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+              <h3 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
                 Education
-              </h2>
+              </h3>
             </div>
 
             <div className="grid gap-6 md:grid-cols-2">
               <div className="rounded-2xl border border-white/5 bg-background/40 p-6 transition-colors hover:bg-background/60">
-                <h3 className="text-lg font-semibold text-foreground">
+                <h4 className="text-lg font-semibold text-foreground">
                   Full-Stack Software Development
-                </h3>
+                </h4>
                 <p className="text-primary font-medium mb-1">
                   TechUp Coding Bootcamp
                 </p>
@@ -305,9 +303,9 @@ export default function Resume() {
               </div>
 
               <div className="rounded-2xl border border-white/5 bg-background/40 p-6 transition-colors hover:bg-background/60">
-                <h3 className="text-lg font-semibold text-foreground">
+                <h4 className="text-lg font-semibold text-foreground">
                   Political Science
-                </h3>
+                </h4>
                 <p className="text-primary font-medium mb-1">
                   Ramkhamhaeng University
                 </p>
@@ -315,18 +313,18 @@ export default function Resume() {
               </div>
 
               <div className="rounded-2xl border border-white/5 bg-background/40 p-6 transition-colors hover:bg-background/60">
-                <h3 className="text-lg font-semibold text-foreground">
+                <h4 className="text-lg font-semibold text-foreground">
                   Computer Engineering
-                </h3>
+                </h4>
                 <p className="text-primary font-medium mb-1">KMITL</p>
                 <p className="text-sm text-muted-foreground">
                   2014 - 2019 (Undergraduate)
                 </p>
               </div>
             </div>
-          </motion.section>
+          </motion.div>
         </motion.div>
       </div>
-    </div>
+    </section>
   );
 }

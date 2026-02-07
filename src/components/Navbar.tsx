@@ -9,15 +9,19 @@ import { cn } from '@/lib/utils';
 import ThemeToggle from './ThemeToggle';
 
 const navItems = [
-  { name: 'Home', path: '/', subtitle: 'Start here' },
-  { name: 'Projects', path: '/project', subtitle: 'My work' },
-  { name: 'Resume', path: '/resume', subtitle: 'Experience' },
-  { name: 'Contact', path: '/contact', subtitle: 'Get in touch' },
+  { name: 'Home', path: '#hero', subtitle: 'Start here' },
+  { name: 'Projects', path: '#projects', subtitle: 'My work' },
+  { name: 'Resume', path: '#resume', subtitle: 'Experience' },
+  { name: 'Contact', path: '#contact', subtitle: 'Get in touch' },
 ];
 
 const socialLinks = [
   { icon: Github, href: 'https://github.com/gravizz', label: 'GitHub' },
-  { icon: Linkedin, href: 'https://www.linkedin.com/in/preechapong-khanmajan-8192182aa', label: 'LinkedIn' },
+  {
+    icon: Linkedin,
+    href: 'https://www.linkedin.com/in/preechapong-khanmajan-8192182aa',
+    label: 'LinkedIn',
+  },
   { icon: Mail, href: 'mailto:peeke0rr@gmail.com', label: 'Email' },
 ];
 
@@ -25,12 +29,30 @@ export default function Navbar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('#hero');
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
+
+      // Scroll Spy Logic
+      const sections = navItems.map((item) => item.path.substring(1));
+      let currentSection = '#hero';
+
+      for (const section of sections) {
+        const element = document.getElementById(section);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          if (rect.top <= 100 && rect.bottom >= 100) {
+            currentSection = `#${section}`;
+            break;
+          }
+        }
+      }
+      setActiveSection(currentSection);
     };
+
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -41,12 +63,34 @@ export default function Navbar() {
     } else {
       document.body.style.overflow = 'unset';
     }
+
     return () => {
       document.body.style.overflow = 'unset';
     };
   }, [isOpen]);
 
   const toggleMenu = () => setIsOpen(!isOpen);
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    e.preventDefault();
+    setIsOpen(false);
+    
+    if (pathname !== '/') {
+      // If not on homepage, navigate to homepage then scroll
+      window.location.href = `/${path}`;
+      return;
+    }
+
+    const element = document.querySelector(path);
+    if (element) {
+      const offsetTop = element.getBoundingClientRect().top + window.scrollY - 80; // Offset for navbar
+      window.scrollTo({
+        top: offsetTop,
+        behavior: 'smooth',
+      });
+      setActiveSection(path);
+    }
+  };
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -98,11 +142,15 @@ export default function Navbar() {
       >
         <div className="container mx-auto h-full px-6 md:px-12">
           <div className="flex h-full items-center justify-between">
-            <Link href="/" className="flex items-center gap-3 group z-50" onClick={() => setIsOpen(false)}>
+            <Link
+              href="/"
+              className="group z-50 flex items-center gap-3"
+              onClick={(e) => handleNavClick(e, '#hero')}
+            >
               <div className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-primary via-primary/80 to-primary/50 text-primary-foreground shadow-lg shadow-primary/25 transition-all duration-300 group-hover:scale-110 group-hover:shadow-primary/40">
                 <Terminal className="h-5 w-5" />
               </div>
-              <span className="text-lg font-bold tracking-tight hidden sm:block">
+              <span className="hidden text-lg font-bold tracking-tight sm:block">
                 Gravizz<span className="text-primary">.dev</span>
               </span>
             </Link>
@@ -110,11 +158,12 @@ export default function Navbar() {
             <div className="hidden md:flex md:items-center md:gap-8">
               <div className="flex items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1.5 backdrop-blur-md">
                 {navItems.map((item) => {
-                  const isActive = pathname === item.path;
+                  const isActive = activeSection === item.path;
                   return (
                     <Link
                       key={item.path}
                       href={item.path}
+                      onClick={(e) => handleNavClick(e, item.path)}
                       className={cn(
                         'relative px-5 py-2.5 text-sm font-medium transition-all duration-300 hover:text-primary',
                         isActive ? 'text-primary' : 'text-muted-foreground',
@@ -125,14 +174,18 @@ export default function Navbar() {
                         <motion.div
                           layoutId="navbar-indicator"
                           className="absolute inset-0 -z-10 rounded-full bg-white/10 dark:bg-white/5"
-                          transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                          transition={{
+                            type: 'spring',
+                            stiffness: 300,
+                            damping: 30,
+                          }}
                         />
                       )}
                     </Link>
                   );
                 })}
               </div>
-              <div className="pl-6 border-l border-white/10">
+              <div className="border-l border-white/10 pl-6">
                 <ThemeToggle />
               </div>
             </div>
@@ -242,7 +295,7 @@ export default function Navbar() {
                 exit="exit"
               >
                 {navItems.map((item, index) => {
-                  const isActive = pathname === item.path;
+                  const isActive = activeSection === item.path;
                   const isHovered = hoveredIndex === index;
                   
                   return (
@@ -255,7 +308,7 @@ export default function Navbar() {
                     >
                       <Link
                         href={item.path}
-                        onClick={() => setIsOpen(false)}
+                        onClick={(e) => handleNavClick(e, item.path)}
                         className="group relative block py-4"
                       >
                         {/* Hover Background */}
@@ -268,7 +321,7 @@ export default function Navbar() {
                           }}
                           transition={{ duration: 0.2 }}
                         />
-                        
+
                         <div className="relative flex items-center justify-between">
                           <div className="flex items-baseline gap-4">
                             <span className="text-xs font-mono text-muted-foreground/40 tabular-nums">
@@ -279,17 +332,17 @@ export default function Navbar() {
                                 className={cn(
                                   'text-4xl sm:text-5xl font-bold tracking-tight transition-colors duration-300',
                                   isActive ? 'text-primary' : 'text-foreground',
-                                  isHovered && !isActive && 'text-primary/80'
+                                  isHovered && !isActive && 'text-primary/80',
                                 )}
                               >
                                 {item.name}
                               </h2>
-                              <p className="text-sm text-muted-foreground/60 mt-1">
+                              <p className="mt-1 text-sm text-muted-foreground/60">
                                 {item.subtitle}
                               </p>
                             </div>
                           </div>
-                          
+
                           <motion.div
                             className="text-muted-foreground/40"
                             animate={{
@@ -306,8 +359,12 @@ export default function Navbar() {
                         {isActive && (
                           <motion.div
                             layoutId="mobile-nav-indicator"
-                            className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-primary rounded-full"
-                            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                            className="absolute left-0 top-1/2 -translate-y-1/2 h-8 w-1 rounded-full bg-primary"
+                            transition={{
+                              type: 'spring',
+                              stiffness: 300,
+                              damping: 30,
+                            }}
                           />
                         )}
                       </Link>
