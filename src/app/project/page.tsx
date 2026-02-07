@@ -5,11 +5,10 @@ import ProjectCard from '@/components/ProjectCard';
 import { ProjectsData } from '@/utils/data';
 import { motion, AnimatePresence } from 'framer-motion';
 import HeroBackground from '@/components/ui/HeroBackground';
-import { Search, Filter, RotateCcw } from 'lucide-react';
+import { Search, RotateCcw } from 'lucide-react';
 
 export default function ProjectPage() {
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedType, setSelectedType] = useState('');
 
   // Filter logic
   const filteredProjects = ProjectsData.filter((project) => {
@@ -20,14 +19,11 @@ export default function ProjectPage() {
         tool.toLowerCase().includes(searchTerm.toLowerCase()),
       );
 
-    const matchesType = selectedType ? project.type === selectedType : true;
-
-    return matchesSearch && matchesType;
+    return matchesSearch;
   });
 
   const handleReset = () => {
     setSearchTerm('');
-    setSelectedType('');
   };
 
   return (
@@ -60,21 +56,6 @@ export default function ProjectPage() {
                 className="h-10 w-full rounded-xl border border-white/10 bg-background/50 pl-9 pr-4 text-sm outline-none transition-colors focus:border-primary/50 focus:bg-background/80 md:w-64"
               />
             </div>
-
-            <div className="relative">
-              <Filter className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <select
-                value={selectedType}
-                onChange={(e) => setSelectedType(e.target.value)}
-                className="h-10 w-full appearance-none rounded-xl border border-white/10 bg-background/50 pl-9 pr-8 text-sm outline-none transition-colors focus:border-primary/50 focus:bg-background/80 md:w-48"
-              >
-                <option value="">All Types</option>
-                <option value="front">Frontend</option>
-                <option value="back">Backend</option>
-                <option value="full">Full Stack</option>
-              </select>
-            </div>
-
             <button
               onClick={handleReset}
               className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 text-sm font-medium transition-all hover:bg-white/10 hover:text-primary md:w-auto"

@@ -71,4 +71,24 @@ export const ProjectsData = [
       "A personal project organizer that makes it easy to keep all my projects in one place. Whether I'm working on personal tasks, The Collection helps me track and sort my projects, keeping everything tidy and easy to find so I can reach my goals.",
     link: 'https://the-collection-co3o.vercel.app/',
   },
+  {
+    name: 'LazyHR',
+    type: 'full',
+    feature:
+      'Authentication & RBAC, Leave Management, Payroll Automation, Overtime Calculation, Multi-tenant Subscription, Reporting & Analytics, Internationalization (i18n)',
+    tools: [
+      'Go (Fiber)',
+      'PostgreSQL',
+      'Docker',
+      'React (Vite)',
+      'TypeScript',
+      'TailwindCSS',
+      'Zustand',
+      'TanStack Query',
+      'Omise',
+    ],
+    description:
+      'A comprehensive HR Platform designed to manage employee time, attendance, and compensation. It features a multi-tenant architecture to support a subscription-based model. Key capabilities include automated payroll calculation, dynamic role-based access control (RBAC), complex leave workflows, and interactive analytics dashboards.',
+    link: 'https://lazyhr.netlify.app/',
+  },
 ];
