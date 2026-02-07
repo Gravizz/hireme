@@ -55,8 +55,9 @@ export default function HeroSection() {
                 className="transition-transform duration-300 group-hover:translate-x-1"
               />
             </Link>
-            <Link
-              href="/resume"
+            <a
+              href="/resume.pdf"
+              download="Preechapong_Khanmajan_Resume.pdf"
               className="group inline-flex h-12 sm:h-14 items-center justify-center gap-2 rounded-full border border-input bg-background/50 px-8 text-base font-medium backdrop-blur-sm transition-all hover:bg-accent hover:border-primary/30 active:scale-95"
             >
               <Download
@@ -64,7 +65,7 @@ export default function HeroSection() {
                 className="text-muted-foreground group-hover:text-foreground transition-colors"
               />
               Download CV
-            </Link>
+            </a>
           </div>
         </div>
 

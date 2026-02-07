@@ -4,22 +4,19 @@ import { skillsData } from '@/utils/data';
 import { motion } from 'framer-motion';
 import { Briefcase, GraduationCap, Code2 } from 'lucide-react';
 import { calculateDuration } from '@/utils/dateUtils';
+import SectionHeader from '@/components/ui/SectionHeader';
 
 export default function ResumeSection() {
   return (
     <section id="resume" className="relative w-full py-24 scroll-mt-20">
       <div className="container mx-auto max-w-5xl px-4 md:px-8">
-        <div className="mb-12 text-center">
-          <h2 className="text-4xl font-extrabold tracking-tight text-foreground md:text-5xl">
-            Professional{' '}
-            <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-amber-600">
-              Resume
-            </span>
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            My journey, experience, and technical expertise.
-          </p>
-        </div>
+        <SectionHeader
+          title="Professional"
+          highlight="Resume"
+          highlightPosition="after"
+          subtitle="My journey, experience, and technical expertise."
+          align="center"
+        />
 
         <motion.div
           initial="hidden"

@@ -36,15 +36,18 @@ export default function Navbar() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
 
-      // Scroll Spy Logic
+      // Improved Scroll Spy Logic - iterate in reverse order
       const sections = navItems.map((item) => item.path.substring(1));
       let currentSection = '#hero';
 
-      for (const section of sections) {
+      // Check from bottom to top to find the section that's most in view
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const section = sections[i];
         const element = document.getElementById(section);
         if (element) {
           const rect = element.getBoundingClientRect();
-          if (rect.top <= 100 && rect.bottom >= 100) {
+          // Section is active if its top is above the middle of viewport
+          if (rect.top <= window.innerHeight / 2) {
             currentSection = `#${section}`;
             break;
           }

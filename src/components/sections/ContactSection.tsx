@@ -1,22 +1,18 @@
 import Link from 'next/link';
 import { Mail, Phone, Github, Linkedin, Send } from 'lucide-react';
+import SectionHeader from '@/components/ui/SectionHeader';
 
 export default function ContactSection() {
   return (
     <section id="contact" className="relative w-full py-24 scroll-mt-20">
       <div className="container mx-auto px-4 md:px-8">
-        <div className="mb-16 text-center space-y-4">
-          <h2 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
-            Let&apos;s{' '}
-            <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-amber-600 animate-gradient-x">
-              Collaborate
-            </span>
-          </h2>
-          <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-            Whether you have a project in mind or just want to say hi, my
-            inbox is always open.
-          </p>
-        </div>
+        <SectionHeader
+          title="Let's"
+          highlight="Collaborate"
+          highlightPosition="after"
+          subtitle="Whether you have a project in mind or just want to say hi, my inbox is always open."
+          align="center"
+        />
 
         <div className="mx-auto max-w-5xl rounded-3xl border border-border/50 bg-card/30 p-8 shadow-sm backdrop-blur-sm md:p-12">
           <div className="grid gap-12 lg:grid-cols-2">

@@ -1,5 +1,6 @@
 import HeroBackground from '@/components/ui/HeroBackground';
 import TechMarquee from '@/components/ui/TechMarquee';
+import SectionDivider from '@/components/ui/SectionDivider';
 import HeroSection from '@/components/sections/HeroSection';
 import ProjectsSection from '@/components/sections/ProjectsSection';
 import ResumeSection from '@/components/sections/ResumeSection';
@@ -13,15 +14,23 @@ export default function Home() {
       <main className="flex flex-1 flex-col">
         <HeroSection />
 
-        {/* MARQUEE SECTION */}
+        <SectionDivider variant="gradient" />
+
+        <ProjectsSection />
+
+        {/* MARQUEE SECTION - After Projects */}
         <section className="w-full border-y border-border/40 bg-background/50 backdrop-blur-sm">
           <div className="py-6">
             <TechMarquee />
           </div>
         </section>
 
-        <ProjectsSection />
+        <SectionDivider variant="dots" />
+
         <ResumeSection />
+
+        <SectionDivider variant="line" />
+
         <ContactSection />
       </main>
     </div>
