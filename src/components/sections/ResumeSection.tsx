@@ -3,7 +3,6 @@
 import { skillsData, ExperienceData, EducationData } from '@/utils/data';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Briefcase, GraduationCap, Code2 } from 'lucide-react';
-import { calculateDuration } from '@/utils/dateUtils';
 import SectionHeader from '@/components/ui/SectionHeader';
 import TimelineItem from '@/components/ui/TimelineItem';
 import { useState } from 'react';
