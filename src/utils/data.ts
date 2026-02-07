@@ -92,3 +92,96 @@ export const ProjectsData = [
     link: 'https://lazyhr.netlify.app/',
   },
 ];
+
+export const ExperienceData = [
+  {
+    id: 1,
+    role: 'Full Stack Developer',
+    company: 'Quality Brain',
+    period: 'Dec 2024 - Present',
+    startDate: '2024-12',
+    endDate: null, 
+    location: 'Thailand',
+    type: 'Full-time',
+    description: null,
+    highlights: [
+      'Architected a 150K+ LOC microservices platform (Python/Go) managing 100+ IoT devices.',
+      'Implemented MQTT & SSE handling 10,000+ daily messages with sub-second latency.',
+      'Built a complex React/TypeScript Dashboard with real-time data visualization.',
+      'Orchestrated 5+ production deployments using Docker, MongoDB clusters, and Redis.',
+    ],
+    skills: ['SQLAlchemy', 'AWS', 'Python', 'Go', 'Docker', 'MQTT', 'Redis'],
+    isCurrent: true,
+  },
+  {
+    id: 2,
+    role: 'Frontend Developer',
+    company: 'Quality Brain',
+    period: 'Sep 2024 - Dec 2024',
+    startDate: '2024-09',
+    endDate: '2024-12',
+    location: 'Bangkok, Thailand',
+    type: 'Full-time',
+    description: null,
+    highlights: [
+      'Developed responsive and interactive UI components using React and TypeScript, ensuring pixel-perfect implementation of designs.',
+      'Integrated RESTful APIs and AWS services to fetch and display dynamic data, optimizing application state management.',
+      'Improved frontend performance by reducing load times and implementing efficient code-splitting strategies.',
+      'Collaborated closely with backend developers and designers to deliver high-quality features on schedule.',
+    ],
+    skills: ['Amazon Web Services (AWS)', 'TypeScript', 'React', 'TailwindCSS'],
+    isCurrent: false,
+  },
+  {
+    id: 3,
+    role: 'Delivery Officer',
+    company: 'DEEJING AGRICULTURE 999 CO., LTD.',
+    period: '2022 - 2023',
+    startDate: null,
+    endDate: null,
+    location: null,
+    type: 'Full-time',
+    description: 'Managed logistics for 100+ farms, optimizing routes to reduce delivery time by 15%.',
+    highlights: [],
+    skills: [],
+    isCurrent: false,
+  },
+  {
+    id: 4,
+    role: 'Assistant Military Officer',
+    company: '29TH MILITARY DISTRICT',
+    period: '2019 - 2020',
+    startDate: null,
+    endDate: null,
+    location: null,
+    type: 'Full-time',
+    description: 'Planned shift allocations for 300+ personnel and maintained readiness records.',
+    highlights: [],
+    skills: [],
+    isCurrent: false,
+  },
+];
+
+export const EducationData = [
+  {
+    id: 1,
+    degree: 'Full-Stack Software Development',
+    school: 'TechUp Coding Bootcamp',
+    period: 'Nov 2023 - Mar 2024',
+    color: 'text-primary'
+  },
+  {
+    id: 2,
+    degree: 'Political Science',
+    school: 'Ramkhamhaeng University',
+    period: '2020 - 2024',
+    color: 'text-foreground'
+  },
+  {
+    id: 3,
+    degree: 'Computer Engineering',
+    school: 'KMITL',
+    period: '2014 - 2019 (Undergraduate)',
+    color: 'text-foreground'
+  },
+];
