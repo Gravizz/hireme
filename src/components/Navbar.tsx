@@ -18,7 +18,7 @@ const navItems = [
 const socialLinks = [
   { icon: Github, href: 'https://github.com/gravizz', label: 'GitHub' },
   { icon: Linkedin, href: 'https://www.linkedin.com/in/preechapong-khanmajan-8192182aa', label: 'LinkedIn' },
-  { icon: Mail, href: 'mailto:contact@gravizz.com', label: 'Email' },
+  { icon: Mail, href: 'mailto:peeke0rr@gmail.com', label: 'Email' },
 ];
 
 export default function Navbar() {

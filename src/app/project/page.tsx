@@ -27,7 +27,7 @@ export default function ProjectPage() {
   };
 
   return (
-    <div className="relative flex-1 w-full">
+    <div className="relative flex min-h-dvh w-full flex-col pt-24">
       <HeroBackground />
 
       <div className="container mx-auto px-4 py-12 md:px-8">

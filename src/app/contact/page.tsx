@@ -4,7 +4,7 @@ import { Mail, Phone, Github, Linkedin, Send } from 'lucide-react';
 
 export default function ContactPage() {
   return (
-    <div className="relative flex h-screen flex-col overflow-hidden font-sans selection:bg-primary/30">
+    <div className="relative flex min-h-dvh flex-col overflow-hidden font-sans selection:bg-primary/30 pt-24">
       <HeroBackground />
 
       <main className="flex flex-1 flex-col items-center justify-center">

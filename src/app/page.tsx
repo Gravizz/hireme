@@ -8,15 +8,15 @@ import { ArrowRight, Download } from 'lucide-react';
 
 export default function Home() {
   return (
-    <div className="relative flex h-full flex-col overflow-hidden font-sans selection:bg-primary/30">
+    <div className="relative flex min-h-dvh flex-col overflow-hidden font-sans selection:bg-primary/30 pt-24">
       <HeroBackground />
 
       <main className="flex flex-1 flex-col">
         {/* HERO SECTION */}
-        <section className="relative flex h-full w-full items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
-          <div className="container mx-auto flex flex-col-reverse items-center justify-between gap-12 md:flex-row lg:gap-20">
+        <section className="relative flex flex-1 w-full items-center justify-center px-4 py-8 sm:px-6 lg:px-8">
+          <div className="container mx-auto flex flex-col-reverse items-center justify-between gap-8 md:gap-12 lg:gap-20 md:flex-row">
             {/* Left Side: Text Content */}
-            <div className="flex w-full flex-col items-center text-center md:items-start md:text-left md:w-1/2 z-10 space-y-8">
+            <div className="flex w-full flex-col items-center text-center md:items-start md:text-left md:w-1/2 z-10 space-y-6 lg:space-y-8">
 
               {/* Headline */}
               <div className="space-y-4">
@@ -55,7 +55,7 @@ export default function Home() {
               <div className="flex flex-col w-full sm:flex-row gap-4 justify-center md:justify-start">
                 <Link
                   href="/project"
-                  className="group inline-flex h-14 items-center justify-center gap-2 rounded-full bg-primary px-8 text-base font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-primary/90 hover:scale-105 active:scale-95"
+                  className="group inline-flex h-12 sm:h-14 items-center justify-center gap-2 rounded-full bg-primary px-8 text-base font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-primary/90 hover:scale-105 active:scale-95"
                 >
                   View Projects
                   <ArrowRight
@@ -65,7 +65,7 @@ export default function Home() {
                 </Link>
                 <Link
                   href="/resume"
-                  className="group inline-flex h-14 items-center justify-center gap-2 rounded-full border border-input bg-background/50 px-8 text-base font-medium backdrop-blur-sm transition-all hover:bg-accent hover:border-primary/30 active:scale-95"
+                  className="group inline-flex h-12 sm:h-14 items-center justify-center gap-2 rounded-full border border-input bg-background/50 px-8 text-base font-medium backdrop-blur-sm transition-all hover:bg-accent hover:border-primary/30 active:scale-95"
                 >
                   <Download
                     size={20}
@@ -77,8 +77,8 @@ export default function Home() {
             </div>
 
             {/* Right Side: Profile Visual */}
-            <div className="relative flex w-full justify-center md:w-1/2 md:justify-end z-10">
-              <div className="relative aspect-square w-full max-w-[320px] md:max-w-[400px] lg:max-w-[500px]">
+            <div className="relative flex w-full justify-center md:w-1/2 md:justify-end z-10 my-8 md:my-0">
+              <div className="relative aspect-square w-full max-w-[280px] sm:max-w-[320px] md:max-w-[400px] lg:max-w-[500px]">
                 {/* Abstract Decorative Elements */}
                 <div className="absolute top-0 right-0 -mr-20 -mt-20 h-64 w-64 rounded-full bg-primary/20 blur-[100px] opacity-60"></div>
                 <div className="absolute bottom-0 left-0 -ml-20 -mb-20 h-64 w-64 rounded-full bg-blue-500/20 blur-[100px] opacity-60"></div>
@@ -130,7 +130,7 @@ export default function Home() {
         </section>
 
         {/* MARQUEE SECTION */}
-        <section className="w-full border-y border-border/40 bg-background/50 backdrop-blur-sm">
+        <section className="w-full border-y border-border/40 bg-background/50 backdrop-blur-sm mt-auto">
           <div className="py-6">
             <TechMarquee />
           </div>

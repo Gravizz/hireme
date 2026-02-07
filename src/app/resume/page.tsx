@@ -23,7 +23,7 @@ export default function Resume() {
   };
 
   return (
-    <div className="relative flex-1 w-full">
+    <div className="relative flex min-h-dvh w-full flex-col pt-24">
       <HeroBackground />
 
       <div className="container mx-auto max-w-5xl px-4 py-16 md:px-8">
