@@ -67,66 +67,143 @@ export default function Resume() {
                 <div className="absolute left-0 top-1.5 h-6 w-6 rounded-full border-4 border-background bg-primary shadow-sm ring-2 ring-primary/30"></div>
 
                 <div className="rounded-xl border border-primary/20 bg-primary/5 p-6 transition-colors hover:bg-primary/10">
-                  <div className="mb-2 flex flex-col justify-between sm:flex-row sm:items-center">
-                    <h3 className="text-xl font-bold text-foreground">
-                      Full Stack Developer
-                    </h3>
-                    <span className="inline-flex rounded-full bg-primary/20 px-3 py-1 text-xs font-semibold text-primary">
+                  <div className="mb-6 flex flex-col justify-between sm:flex-row sm:items-start">
+                    <div>
+                      <h3 className="text-2xl font-bold text-foreground">
+                        Quality Brain
+                      </h3>
+                      <p className="text-sm font-medium text-muted-foreground mt-1">
+                        Full-time • 1 yr 6 mos
+                      </p>
+                    </div>
+                    <span className="mt-2 sm:mt-0 inline-flex rounded-full bg-primary/20 px-3 py-1 text-xs font-semibold text-primary self-start">
                       Key Achievement
                     </span>
                   </div>
-                  <p className="mb-4 text-sm font-medium text-muted-foreground uppercase tracking-wider">
-                    Industrial IoT System (WMA Project)
-                  </p>
 
-                  <ul className="list-disc space-y-3 pl-5 text-muted-foreground">
-                    <li>
-                      <span className="text-foreground font-medium">
-                        System Architecture:
-                      </span>{' '}
-                      Architected a 150K+ LOC microservices platform (Python/Go)
-                      managing 100+ IoT devices.
-                    </li>
-                    <li>
-                      <span className="text-foreground font-medium">
-                        Real-time Performance:
-                      </span>{' '}
-                      Implemented MQTT & SSE handling 10,000+ daily messages
-                      with sub-second latency.
-                    </li>
-                    <li>
-                      <span className="text-foreground font-medium">
-                        Frontend Engineering:
-                      </span>{' '}
-                      Built a complex React/TypeScript Dashboard with real-time
-                      data visualization.
-                    </li>
-                    <li>
-                      <span className="text-foreground font-medium">
-                        DevOps:
-                      </span>{' '}
-                      Orchestrated 5+ production deployments using Docker,
-                      MongoDB clusters, and Redis.
-                    </li>
-                  </ul>
+                  {/* Full Stack Developer Role */}
+                  <div className="mb-8 relative pl-6 border-l-2 border-primary/30 ml-2">
+                    <div className="absolute -left-[7px] top-2 h-3 w-3 rounded-full bg-primary ring-4 ring-primary/10"></div>
+                    <h4 className="text-lg font-bold text-foreground">
+                      Full Stack Developer
+                    </h4>
+                    <div className="flex flex-wrap gap-x-4 text-sm text-muted-foreground mb-3">
+                      <span>Dec 2024 - Present • 1 yr 3 mos</span>
+                      <span>•</span>
+                      <span>Thailand</span>
+                    </div>
 
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {[
-                      'React',
-                      'TypeScript',
-                      'Python',
-                      'Go',
-                      'Docker',
-                      'MQTT',
-                      'MongoDB',
-                    ].map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-md bg-background/50 px-2 py-1 text-xs font-medium text-primary border border-primary/20"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                    <ul className="list-disc space-y-3 pl-4 text-muted-foreground text-sm mb-4">
+                      <li>
+                        <span className="text-foreground font-medium">
+                          System Architecture:
+                        </span>{' '}
+                        Architected a 150K+ LOC microservices platform
+                        (Python/Go) managing 100+ IoT devices.
+                      </li>
+                      <li>
+                        <span className="text-foreground font-medium">
+                          Real-time Performance:
+                        </span>{' '}
+                        Implemented MQTT & SSE handling 10,000+ daily messages
+                        with sub-second latency.
+                      </li>
+                      <li>
+                        <span className="text-foreground font-medium">
+                          Frontend Engineering:
+                        </span>{' '}
+                        Built a complex React/TypeScript Dashboard with
+                        real-time data visualization.
+                      </li>
+                      <li>
+                        <span className="text-foreground font-medium">
+                          DevOps:
+                        </span>{' '}
+                        Orchestrated 5+ production deployments using Docker,
+                        MongoDB clusters, and Redis.
+                      </li>
+                    </ul>
+
+                    <div className="flex flex-wrap gap-2">
+                      {[
+                        'SQLAlchemy',
+                        'AWS',
+                        'Python',
+                        'Go',
+                        'Docker',
+                        'MQTT',
+                        'Redis',
+                      ].map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-md bg-background/50 px-2 py-1 text-xs font-medium text-primary border border-primary/10"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Frontend Developer Role */}
+                  <div className="relative pl-6 border-l-2 border-primary/30 ml-2">
+                    <div className="absolute -left-[7px] top-2 h-3 w-3 rounded-full bg-muted-foreground ring-4 ring-muted/10"></div>
+                    <h4 className="text-lg font-bold text-foreground">
+                      Frontend Developer
+                    </h4>
+                    <div className="flex flex-wrap gap-x-4 text-sm text-muted-foreground mb-3">
+                      <span>Sep 2024 - Dec 2024 • 4 mos</span>
+                      <span>•</span>
+                      <span>Bangkok, Thailand</span>
+                    </div>
+
+                    <ul className="list-disc space-y-3 pl-4 text-muted-foreground text-sm mb-4">
+                      <li>
+                        <span className="text-foreground font-medium">
+                          UI Implementation:
+                        </span>{' '}
+                        Developed responsive and interactive UI components using
+                        React and TypeScript, ensuring pixel-perfect
+                        implementation of designs.
+                      </li>
+                      <li>
+                        <span className="text-foreground font-medium">
+                          API Integration:
+                        </span>{' '}
+                        Integrated RESTful APIs and AWS services to fetch and
+                        display dynamic data, optimizing application state
+                        management.
+                      </li>
+                      <li>
+                        <span className="text-foreground font-medium">
+                          Performance Optimization:
+                        </span>{' '}
+                        Improved frontend performance by reducing load times and
+                        implementing efficient code-splitting strategies.
+                      </li>
+                      <li>
+                        <span className="text-foreground font-medium">
+                          Team Collaboration:
+                        </span>{' '}
+                        Collaborated closely with backend developers and
+                        designers to deliver high-quality features on schedule.
+                      </li>
+                    </ul>
+
+                    <div className="flex flex-wrap gap-2">
+                      {[
+                        'Amazon Web Services (AWS)',
+                        'TypeScript',
+                        'React',
+                        'TailwindCSS',
+                      ].map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-md bg-background/50 px-2 py-1 text-xs font-medium text-primary border border-primary/10"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
