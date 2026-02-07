@@ -17,14 +17,6 @@ export default function Home() {
           <div className="container mx-auto flex flex-col-reverse items-center justify-between gap-12 md:flex-row lg:gap-20">
             {/* Left Side: Text Content */}
             <div className="flex w-full flex-col items-center text-center md:items-start md:text-left md:w-1/2 z-10 space-y-8">
-              {/* Status Badge */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-sm font-medium text-primary backdrop-blur-md shadow-sm transition-all hover:bg-primary/10">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75"></span>
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary"></span>
-                </span>
-                Available for new projects
-              </div>
 
               {/* Headline */}
               <div className="space-y-4">
