@@ -4,6 +4,7 @@ import { skillsData } from '@/utils/data';
 import { motion } from 'framer-motion';
 import HeroBackground from '@/components/ui/HeroBackground';
 import { Briefcase, GraduationCap, Code2 } from 'lucide-react';
+import { calculateDuration } from '@/utils/dateUtils';
 
 export default function Resume() {
   const containerVariants = {
@@ -73,7 +74,7 @@ export default function Resume() {
                         Quality Brain
                       </h3>
                       <p className="text-sm font-medium text-muted-foreground mt-1">
-                        Full-time • 1 yr 6 mos
+                        Full-time • {calculateDuration('2024-09')}
                       </p>
                     </div>
                     <span className="mt-2 sm:mt-0 inline-flex rounded-full bg-primary/20 px-3 py-1 text-xs font-semibold text-primary self-start">
@@ -88,7 +89,7 @@ export default function Resume() {
                       Full Stack Developer
                     </h4>
                     <div className="flex flex-wrap gap-x-4 text-sm text-muted-foreground mb-3">
-                      <span>Dec 2024 - Present • 1 yr 3 mos</span>
+                      <span>Dec 2024 - Present • {calculateDuration('2024-12')}</span>
                       <span>•</span>
                       <span>Thailand</span>
                     </div>
@@ -151,7 +152,7 @@ export default function Resume() {
                       Frontend Developer
                     </h4>
                     <div className="flex flex-wrap gap-x-4 text-sm text-muted-foreground mb-3">
-                      <span>Sep 2024 - Dec 2024 • 4 mos</span>
+                      <span>Sep 2024 - Dec 2024 • {calculateDuration('2024-09', '2024-12')}</span>
                       <span>•</span>
                       <span>Bangkok, Thailand</span>
                     </div>
