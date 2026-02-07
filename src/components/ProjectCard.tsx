@@ -1,13 +1,12 @@
 'use client';
 
-import Image from 'next/image';
+
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
 
 interface ProjectCardProps {
   name: string;
-  imageUrl: string;
   type: string;
   feature: string;
   tools: string[];
@@ -17,7 +16,6 @@ interface ProjectCardProps {
 
 export default function ProjectCard({
   name,
-  imageUrl,
   type,
   tools,
   description,
@@ -31,33 +29,19 @@ export default function ProjectCard({
       transition={{ duration: 0.3 }}
       className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-all hover:shadow-lg hover:border-primary/50"
     >
-      <div className="relative aspect-video w-full overflow-hidden bg-muted">
-        {imageUrl ? (
-          <Image
-            src={imageUrl}
-            alt={name}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gray-200 text-gray-400">
-            No Image
-          </div>
-        )}
-        <div className="absolute top-2 right-2 rounded-full bg-background/90 px-2 py-1 text-xs font-semibold text-foreground shadow-sm backdrop-blur-sm">
-          {type === 'front'
-            ? 'Frontend'
-            : type === 'back'
-              ? 'Backend'
-              : 'Full Stack'}
-        </div>
-      </div>
-
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="mb-2 text-xl font-bold text-foreground group-hover:text-primary transition-colors">
-          {name}
-        </h3>
+        <div className="mb-2 flex items-start justify-between gap-2">
+          <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+            {name}
+          </h3>
+          <span className="shrink-0 rounded-full bg-secondary/50 px-2 py-1 text-xs font-medium text-secondary-foreground ring-1 ring-inset ring-gray-500/10 whitespace-nowrap">
+            {type === 'front'
+              ? 'Frontend'
+              : type === 'back'
+                ? 'Backend'
+                : 'Full Stack'}
+          </span>
+        </div>
 
         <div className="mb-4 flex flex-wrap gap-2">
           {tools.map((tool) => (
