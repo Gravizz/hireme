@@ -34,11 +34,21 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      const scrollY = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const documentHeight = document.documentElement.scrollHeight;
 
-      // Improved Scroll Spy Logic - iterate in reverse order
+      setScrolled(scrollY > 20);
+
+      // Scroll Spy Logic
       const sections = navItems.map((item) => item.path.substring(1));
       let currentSection = '#hero';
+
+      // Check if we're at the bottom of the page
+      if (scrollY + windowHeight >= documentHeight - 100) {
+        setActiveSection(`#${sections[sections.length - 1]}`);
+        return;
+      }
 
       // Check from bottom to top to find the section that's most in view
       for (let i = sections.length - 1; i >= 0; i--) {
@@ -46,8 +56,8 @@ export default function Navbar() {
         const element = document.getElementById(section);
         if (element) {
           const rect = element.getBoundingClientRect();
-          // Section is active if its top is above the middle of viewport
-          if (rect.top <= window.innerHeight / 2) {
+          // Section is active if its top is near the top of the viewport (navbar height + buffer)
+          if (rect.top <= 150) {
             currentSection = `#${section}`;
             break;
           }
