@@ -5,13 +5,20 @@ import { ArrowRight, Download } from 'lucide-react';
 
 export default function HeroSection() {
   return (
-    <section id="hero" className="relative flex min-h-dvh w-full items-center justify-center px-4 py-8 sm:px-6 lg:px-8">
+    <section
+      id="hero"
+      aria-label="Introduction"
+      className="relative flex min-h-dvh w-full items-center justify-center px-4 py-8 sm:px-6 lg:px-8"
+    >
       <div className="container mx-auto flex flex-col-reverse items-center justify-between gap-8 md:gap-12 lg:gap-20 md:flex-row">
-        {/* Left Side: Text Content */}
+        {
+          /* Left Side: Text Content */
+        }
         <div className="flex w-full flex-col items-center text-center md:items-start md:text-left md:w-1/2 z-10 space-y-6 lg:space-y-8">
-
-          {/* Headline */}
-          <div className="space-y-4">
+          {
+            /* Headline */
+          }
+          <header className="space-y-4">
             <h1 className="text-4xl font-black tracking-tighter text-foreground sm:text-6xl md:text-7xl lg:text-8xl leading-[1.1]">
               Building <br className="hidden md:block" />
               <span className="text-transparent bg-clip-text bg-linear-to-r from-primary via-amber-500 to-amber-600 animate-gradient-x">
@@ -21,8 +28,10 @@ export default function HeroSection() {
               Future Systems
             </h1>
 
-            {/* Typewriter */}
-            <div className="h-8 text-xl font-medium text-muted-foreground sm:text-2xl md:text-3xl">
+            {
+              /* Typewriter */
+            }
+            <p className="h-8 text-xl font-medium text-muted-foreground sm:text-2xl md:text-3xl">
               I am a{' '}
               <span className="text-foreground">
                 <Typewriter
@@ -31,46 +40,61 @@ export default function HeroSection() {
                     'Industrial IoT Architect',
                     'Microservices Expert',
                   ]}
+                  aria-label="Professional titles"
                 />
               </span>
-            </div>
-          </div>
+            </p>
+          </header>
 
-          {/* Description */}
+          {
+            /* Description */
+          }
           <p className="max-w-lg text-base text-muted-foreground/90 sm:text-lg md:leading-relaxed">
             Specializing in high-performance web architecture, real-time
             data processing, and crafting enterprise-grade industrial
             solutions that stand the test of time.
           </p>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-col w-full sm:flex-row gap-4 justify-center md:justify-start">
+          {
+            /* CTA Buttons */
+          }
+          <nav
+            aria-label="Primary navigation"
+            className="flex flex-col w-full sm:flex-row gap-4 justify-center md:justify-start"
+          >
             <Link
               href="#projects"
-              className="group inline-flex h-12 sm:h-14 items-center justify-center gap-2 rounded-full bg-primary px-8 text-base font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-primary/90 hover:scale-105 active:scale-95"
+              className="group inline-flex h-12 sm:h-14 items-center justify-center gap-2 rounded-full bg-primary px-8 text-base font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-primary/90 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              aria-label="View my portfolio projects"
             >
               View Projects
               <ArrowRight
                 size={20}
                 className="transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
               />
             </Link>
             <a
               href="/resume.pdf"
               download="Preechapong_Khanmajan_Resume.pdf"
-              className="group inline-flex h-12 sm:h-14 items-center justify-center gap-2 rounded-full border border-input bg-background/50 px-8 text-base font-medium backdrop-blur-sm transition-all hover:bg-accent hover:border-primary/30 active:scale-95"
+              className="group inline-flex h-12 sm:h-14 items-center justify-center gap-2 rounded-full border border-input bg-background/50 px-8 text-base font-medium backdrop-blur-sm transition-all hover:bg-accent hover:border-primary/30 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              aria-label="Download resume as PDF"
             >
               <Download
                 size={20}
                 className="text-muted-foreground group-hover:text-foreground transition-colors"
+                aria-hidden="true"
               />
               Download CV
             </a>
-          </div>
+          </nav>
         </div>
 
         {/* Right Side: Profile Visual */}
-        <div className="relative flex w-full justify-center md:w-1/2 md:justify-end z-10 my-8 md:my-0">
+        <figure
+          className="relative flex w-full justify-center md:w-1/2 md:justify-end z-10 my-8 md:my-0"
+          aria-label="Profile photo"
+        >
           <div className="relative aspect-square w-full max-w-[280px] sm:max-w-[320px] md:max-w-[400px] lg:max-w-[500px]">
             {/* Abstract Decorative Elements */}
             <div className="absolute top-0 right-0 -mr-20 -mt-20 h-64 w-64 rounded-full bg-primary/20 blur-[100px] opacity-60"></div>
@@ -82,7 +106,7 @@ export default function HeroSection() {
 
               <Image
                 src="/images/pic-1.jpg"
-                alt="Preechapong Khanmajan"
+                alt="Preechapong Khanmajan - Full Stack Developer"
                 fill
                 className="object-cover object-top transition-transform duration-700 hover:scale-105"
                 priority
@@ -90,35 +114,31 @@ export default function HeroSection() {
               />
 
               {/* Floating Stats Card */}
-              <div className="absolute bottom-4 left-4 right-4 rounded-xl border border-white/10 bg-black/40 p-4 backdrop-blur-md">
-                <div className="grid grid-cols-3 divide-x divide-white/10">
+              <figcaption className="absolute bottom-4 left-4 right-4 rounded-xl border border-white/10 bg-black/40 p-4 backdrop-blur-md">
+                <dl className="grid grid-cols-3 divide-x divide-white/10">
                   <div className="px-2 text-center">
-                    <div className="text-xl font-bold text-white">
-                      150K+
-                    </div>
-                    <div className="text-[10px] uppercase tracking-wider text-white/60">
+                    <dt className="text-[10px] uppercase tracking-wider text-white/60">
                       LOC
-                    </div>
+                    </dt>
+                    <dd className="text-xl font-bold text-white">150K+</dd>
                   </div>
                   <div className="px-2 text-center">
-                    <div className="text-xl font-bold text-white">10+</div>
-                    <div className="text-[10px] uppercase tracking-wider text-white/60">
+                    <dt className="text-[10px] uppercase tracking-wider text-white/60">
                       Services
-                    </div>
+                    </dt>
+                    <dd className="text-xl font-bold text-white">10+</dd>
                   </div>
                   <div className="px-2 text-center">
-                    <div className="text-xl font-bold text-white">
-                      99.9%
-                    </div>
-                    <div className="text-[10px] uppercase tracking-wider text-white/60">
+                    <dt className="text-[10px] uppercase tracking-wider text-white/60">
                       Uptime
-                    </div>
+                    </dt>
+                    <dd className="text-xl font-bold text-white">99.9%</dd>
                   </div>
-                </div>
-              </div>
+                </dl>
+              </figcaption>
             </div>
           </div>
-        </div>
+        </figure>
       </div>
     </section>
   );
