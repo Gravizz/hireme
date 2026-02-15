@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
-import Navbar from '@/components/Navbar';
+import Navbar from '@/components/navbar/Navbar';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import ScrollProgress from '@/components/ui/ScrollProgress';
 
