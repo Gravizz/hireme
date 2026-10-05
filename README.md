@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HireMe — Gravizz Portfolio
+
+Personal portfolio and resume site for **Gravizz**, a full stack developer working on modern web, Industrial IoT and microservices. Live at [gravizz.dev](https://gravizz.dev).
+
+## Features
+
+- Single-page layout: Hero, Projects, Resume (experience, education, filterable skills) and Contact, with a scroll-spy navbar
+- Light/dark theme via `next-themes`
+- Animations with Framer Motion: typewriter hero, tech marquee, stat counters, timeline, scroll progress bar
+- SEO: metadata, JSON-LD structured data, `sitemap.xml`, `robots.txt`, generated Open Graph and Twitter images
+- Security headers and long-lived caching for static images (see `next.config.ts`)
+
+## Tech Stack
+
+| Area | Tools |
+| --- | --- |
+| Framework | [Next.js 16](https://nextjs.org) (App Router), React 19 with React Compiler |
+| Language | TypeScript 5 |
+| Styling | Tailwind CSS 4, `clsx`, `tailwind-merge` |
+| Animation & icons | Framer Motion, Lucide, React Icons |
+| Tooling | ESLint 9 |
 
 ## Getting Started
 
-First, run the development server:
+Requires Node.js 20 or later.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). The page reloads as you edit files.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | Run ESLint |
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/                  # Routes, layout, SEO files (sitemap, robots, OG/Twitter images)
+├── components/
+│   ├── navbar/           # Desktop/mobile nav, scroll spy, social links
+│   ├── sections/         # Hero, Projects, Resume, Contact
+│   └── ui/               # Reusable pieces (marquee, timeline, counters, ...)
+├── lib/utils.ts          # `cn` class-name helper
+└── utils/
+    ├── data.ts           # Skills, projects, experience and education content
+    └── dateUtils.ts      # Duration formatting
+public/                   # Static assets and web manifest
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Customizing Content
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Resume and projects:** edit the arrays in [`src/utils/data.ts`](src/utils/data.ts) (`skillsData`, `ProjectsData`, `ExperienceData`, `EducationData`).
+- **Site name, description, URL and social links:** edit `siteConfig` in [`src/app/layout.tsx`](src/app/layout.tsx).
+- **Nav items:** edit [`src/components/navbar/NavItems.ts`](src/components/navbar/NavItems.ts).
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The site is a standard Next.js app and deploys to [Vercel](https://vercel.com/new) without extra configuration. Any host that runs `npm run build` and `npm start` also works.
